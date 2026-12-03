@@ -304,12 +304,8 @@ class raster(object):
         
         :arg str inputFileName: The name of the raster file to read.
         """
-        try:
-            import PyQt5 as PyQt
-        except ModuleNotFoundError:
-            import PyQt4 as PyQt
         LOG.info('Reading raster file '+inputFileName)
-        fileInfo = PyQt.QtCore.QFileInfo(inputFileName)
+        fileInfo = qgis.PyQt.QtCore.QFileInfo(inputFileName)
         if not fileInfo.exists():
             raise Exception('Error: File '+inputFileName+' does not exist.')
         baseName = fileInfo.baseName()

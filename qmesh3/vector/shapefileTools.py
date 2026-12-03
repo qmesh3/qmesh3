@@ -1046,11 +1046,7 @@ def insertRegions(receivingLines, receivingPolygons,
     :rtype: tuple
     returns pair of Shapes objects, lines and polygons
     '''
-    try:
-        import PyQt4 as PyQt
-    except ModuleNotFoundError:
-        import PyQt5 as PyQt
-    #Get Coordinate reference systems from the receiving and inserted 
+    #Get Coordinate reference systems from the receiving and inserted
     # shapes and check that the two sets of input shapes have the
     # same projection/CRS
     receiving_lines_crs = receivingLines.getCoordRefSystem()
@@ -1235,10 +1231,6 @@ def identifyLoops(inputShapes,
     :returns: A Shapes object containing a copy of input line features, with an extra attribute
     identifying the loop each line participates in.
     '''
-    try:
-        import PyQt4 as PyQt
-    except ModuleNotFoundError:
-        import PyQt5 as PyQt
     LOG.info('Locating line-loops...')
     #Make sure the method is invoked on line-type shapes
     if not(inputShapes.shapeType != qgis.core.QgsWkbTypes.LineString or \
@@ -1512,10 +1504,6 @@ def identifyPolygons(loopShapes,
     :arg float smallestNotMeshedArea: Size of smallest hole.
     :arg float smallestMeshedArea: Size of smallest polygon.
     '''
-    try:
-        import PyQt4 as PyQt
-    except ModuleNotFoundError:
-        import PyQt5 as PyQt
     LOG.info('Building polygons...')
     #Ensure input Shapes object describes line-features.
     if loopShapes.shapeType != qgis.core.QgsWkbTypes.LineString:
